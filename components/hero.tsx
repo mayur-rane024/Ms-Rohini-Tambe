@@ -1,0 +1,73 @@
+"use client"
+
+import Link from "next/link"
+import Image from "next/image"
+import { Button } from "@/components/ui/button"
+import { ChevronDown } from "lucide-react"
+
+export function Hero() {
+  const scrollToSection = () => {
+    document.getElementById("about-section")?.scrollIntoView({ behavior: "smooth" })
+  }
+
+  return (
+    <section className="relative w-full h-[80vh] min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Hero Background Image */}
+      <Image
+        src="/hero-bg.jpg"
+        alt="Ms. Rohini Tambe in classroom setting"
+        fill
+        className="absolute inset-0 object-cover"
+        priority
+        quality={85}
+      />
+
+      {/* Gradient Overlay for Text Readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/40 to-background/60" />
+
+      {/* Hero Content */}
+      <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
+        <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000">
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground mb-4 text-balance">
+            Ms. Rohini Tambe
+          </h1>
+
+          <p className="text-xl sm:text-2xl text-primary font-semibold mb-6">Assistant Professor · M.E. - Computer</p>
+
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed text-balance">
+            Dedicated educator with 7.5 years of teaching and corporate training experience in Computer Engineering and
+            RPA
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <Button
+              asChild
+              size="lg"
+              className="bg-primary hover:bg-accent text-primary-foreground shadow-lg hover:shadow-xl transition-all duration-300"
+            >
+              <Link href="/students-corner">Students Corner</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-2 border-primary text-primary hover:bg-primary/5 transition-all duration-300 bg-transparent"
+            >
+              <Link href="/contact">Get in Touch</Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <button
+        onClick={scrollToSection}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 animate-bounce"
+        aria-label="Scroll to next section"
+      >
+        <ChevronDown size={32} className="text-primary" />
+      </button>
+    </section>
+  )
+}
