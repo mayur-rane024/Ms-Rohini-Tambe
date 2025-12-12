@@ -77,7 +77,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-start md:items-center gap-2">
-                <MapPin size={18} className="text-primary mt-1 md:mt-0" />
+                <MapPin size={20} className="text-primary mt-1 md:mt-0 shrink-0" />
                 <address className="not-italic text-muted-foreground text-sm">
                   Pimpri Chinchwad Education Trust's, Pimpri Chinchwad College Of Engineering, Sector-26, Pradhikaran,
                   Nigdi, Near Akurdi Railway Station, Pune - 411 044.

@@ -11,7 +11,7 @@ export function Hero() {
   }
 
   return (
-    <section className="relative w-full h-[80vh] min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative w-full h-[80vh] min-h-screen flex items-center justify-start overflow-hidden">
       {/* Hero Background Image */}
       <Image
         src="/hero-bg2.png"
@@ -26,20 +26,20 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/30 to-background/50" />
 
       {/* Hero Content */}
-      <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
+      <div className="relative z-10 px-4 sm:px-6 lg:px-8 max-w-3xl mt-16 sm:mt-0">
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000">
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground mb-4 text-balance">
+          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-bold text-foreground mb-2 sm:mb-4 text-balance">
             Ms. Rohini Tambe
           </h1>
 
-          <p className="text-xl sm:text-2xl text-primary font-semibold mb-6">Assistant Professor · M.E. - Computer</p>
+          <p className="text-lg sm:text-xl lg:text-2xl text-primary font-semibold mb-4 sm:mb-6">Assistant Professor · M.E. - Computer</p>
 
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed text-balance">
+          <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mb-6 sm:mb-10 leading-relaxed text-balance">
             With 7.5 years of teaching and industry experience, I specialize in Computer Engineering subjects and RPA automation. I am dedicated to helping students build strong technical and problem-solving skills.
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <div className="flex flex-col sm:flex-row gap-4 mb-12">
             <Button
               asChild
               size="lg"
