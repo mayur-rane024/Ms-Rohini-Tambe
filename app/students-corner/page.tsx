@@ -4,6 +4,7 @@ import { SectionHeader } from "@/components/section-header"
 import { ResourceCard } from "@/components/resource-card"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import Link from "next/link"
 import { BookMarked, Code2 } from "lucide-react"
 
 export default function StudentsCornPage() {
@@ -42,11 +43,15 @@ export default function StudentsCornPage() {
 
         {/* Resources Section */}
         <div className="mb-20">
-          <h2 className="text-3xl font-bold text-foreground mb-8">Learning Resources</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {resources.map((resource) => (
-              <ResourceCard key={resource.title} {...resource} />
-            ))}
+          <div className="rounded-lg overflow-hidden bg-cover bg-center min-h-[280px]" >
+            <div className="bg-white/30 p-8 min-h-[280px]">
+              <h2 className="text-3xl font-bold text-foreground mb-8">Learning Resources</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {resources.map((resource) => (
+                  <ResourceCard key={resource.title} {...resource} />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -89,36 +94,38 @@ export default function StudentsCornPage() {
                 <span className="text-sm text-muted-foreground">Internship & placement support</span>
               </div>
             </div>
-            <Button className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground">
-              Request Mentorship
+            <Button asChild className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground">
+              <Link href="/contact">Request Mentorship</Link>
             </Button>
           </Card>
         </div>
 
         {/* Announcements */}
-        <Card className="p-8 bg-muted/30 border border-border">
-          <h3 className="text-2xl font-bold text-foreground mb-6">Recent Announcements</h3>
-          <div className="space-y-4">
-            <div className="pb-4 border-b border-border last:border-b-0">
-              <p className="text-xs font-semibold text-secondary mb-1">December 11, 2025</p>
-              <p className="text-foreground font-semibold mb-1">Lab Session Schedule Updated</p>
-              <p className="text-sm text-muted-foreground">
-                Check the updated lab timings for next semester on the course portal.
-              </p>
-            </div>
-            <div className="pb-4 border-b border-border last:border-b-0">
-              <p className="text-xs font-semibold text-secondary mb-1">December 8, 2025</p>
-              <p className="text-foreground font-semibold mb-1">New Code Samples Available</p>
-              <p className="text-sm text-muted-foreground">
-                Advanced algorithms and design patterns examples have been uploaded.
-              </p>
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-secondary mb-1">December 1, 2025</p>
-              <p className="text-foreground font-semibold mb-1">Mentorship Registrations Open</p>
-              <p className="text-sm text-muted-foreground">
-                Register for the mentorship program to get personalized career guidance.
-              </p>
+        <Card className="p-0 border border-border bg-cover bg-center overflow-hidden" >
+          <div className="p-8" style={{ backgroundImage: "url('/bg.jpg')" }}>
+            <h3 className="text-2xl font-bold text-foreground mb-6">Recent Announcements</h3>
+            <div className="space-y-4" >
+              <div className="pb-4 border-b border-border last:border-b-0">
+                <p className="text-xs font-semibold text-secondary mb-1">December 11, 2025</p>
+                <p className="text-foreground font-semibold mb-1">Lab Session Schedule Updated</p>
+                <p className="text-sm text-muted-foreground">
+                  Check the updated lab timings for next semester on the course portal.
+                </p>
+              </div>
+              <div className="pb-4 border-b border-border last:border-b-0">
+                <p className="text-xs font-semibold text-secondary mb-1">December 8, 2025</p>
+                <p className="text-foreground font-semibold mb-1">New Code Samples Available</p>
+                <p className="text-sm text-muted-foreground">
+                  Advanced algorithms and design patterns examples have been uploaded.
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-secondary mb-1">December 1, 2025</p>
+                <p className="text-foreground font-semibold mb-1">Mentorship Registrations Open</p>
+                <p className="text-sm text-muted-foreground">
+                  Register for the mentorship program to get personalized career guidance.
+                </p>
+              </div>
             </div>
           </div>
         </Card>

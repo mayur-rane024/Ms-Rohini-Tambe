@@ -1,17 +1,25 @@
 import Link from "next/link"
-import { Mail, Phone, Linkedin } from "lucide-react"
+import { Mail, Phone, Linkedin, MapPin } from "lucide-react"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-background border-t border-border">
+    <footer className="bg-background border-t border-border" style={{ backgroundImage: "url('/bg.jpg')" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* Quick Links */}
-          <div>
+          {/* About - left */}
+          <div className="order-1 md:order-1">
+            <h3 className="font-bold text-foreground mb-4">About</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              I am an Assistant Professor with over 7.5 years of experience in Computer Engineering education and RPA training. I strive to create practical, engaging learning environments and support students in their academic and professional growth.
+            </p>
+          </div>
+
+          {/* Quick Links - center */}
+          <div className="text-center order-3 md:order-2">
             <h3 className="font-bold text-foreground mb-4">Quick Links</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2 inline-block text-left">
               <li>
                 <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
                   Home
@@ -35,12 +43,12 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div>
+          {/* Contact Info - left-aligned */}
+          <div className="order-2 md:order-3 text-left">
             <h3 className="font-bold text-foreground mb-4">Contact</h3>
             <ul className="space-y-3">
-              <li className="flex items-center gap-2">
-                <Mail size={18} className="text-primary" />
+              <li className="flex items-start md:items-center gap-2">
+                <Mail size={18} className="text-primary mt-1 md:mt-0" />
                 <a
                   href="mailto:rohinitambe66@gmail.com"
                   className="text-muted-foreground hover:text-primary transition-colors text-sm"
@@ -48,8 +56,8 @@ export function Footer() {
                   rohinitambe66@gmail.com
                 </a>
               </li>
-              <li className="flex items-center gap-2">
-                <Phone size={18} className="text-primary" />
+              <li className="flex items-start md:items-center gap-2">
+                <Phone size={18} className="text-primary mt-1 md:mt-0" />
                 <a
                   href="tel:+917972541768"
                   className="text-muted-foreground hover:text-primary transition-colors text-sm"
@@ -57,8 +65,8 @@ export function Footer() {
                   +91-7972541768
                 </a>
               </li>
-              <li className="flex items-center gap-2">
-                <Linkedin size={18} className="text-primary" />
+              <li className="flex items-start md:items-center gap-2">
+                <Linkedin size={18} className="text-primary mt-1 md:mt-0" />
                 <a
                   href="https://linkedin.com/in/rohini-tambe-06297a192"
                   target="_blank"
@@ -68,16 +76,14 @@ export function Footer() {
                   LinkedIn Profile
                 </a>
               </li>
+              <li className="flex items-start md:items-center gap-2">
+                <MapPin size={18} className="text-primary mt-1 md:mt-0" />
+                <address className="not-italic text-muted-foreground text-sm">
+                  Pimpri Chinchwad Education Trust's, Pimpri Chinchwad College Of Engineering, Sector-26, Pradhikaran,
+                  Nigdi, Near Akurdi Railway Station, Pune - 411 044.
+                </address>
+              </li>
             </ul>
-          </div>
-
-          {/* About */}
-          <div>
-            <h3 className="font-bold text-foreground mb-4">About</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Assistant Professor in Computer Engineering with expertise in teaching, RPA development, and emerging
-              technologies.
-            </p>
           </div>
         </div>
 

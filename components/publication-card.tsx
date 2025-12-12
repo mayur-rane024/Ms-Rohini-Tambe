@@ -19,8 +19,8 @@ export function PublicationCard({ title, type, tags }: PublicationCardProps) {
   const IconComponent = config.icon
 
   return (
-    <Card className="p-6 bg-white border border-border hover:shadow-lg hover:border-primary/30 transition-all duration-300">
-      <div className="flex gap-4 mb-4">
+    <Card className="p-6 bg-white border border-border hover:shadow-lg hover:border-primary/30 transition-all duration-300" style={{ backgroundImage: "url('/bg.jpg')" }}>
+      <div className="flex gap-4 mb-4" >
         <div className={`${config.bg} p-3 rounded-lg`}>
           <IconComponent size={24} className={config.color} />
         </div>

@@ -2,11 +2,14 @@
 
 import Link from "next/link"
 import { useState, useEffect } from "react"
+import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
+  const isHomePage = pathname === "/"
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,17 +29,27 @@ export function Navbar() {
     { label: "Contact", href: "/contact" },
   ]
 
+  const navStyle =
+    isHomePage && isScrolled
+      ? { backgroundImage: "url('/bg.jpg')", backgroundSize: "cover", backgroundPosition: "center" }
+      : undefined
+
   return (
     <nav
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/95 backdrop-blur-sm border-b border-border shadow-sm"
-          : "bg-background border-b border-border/20"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isHomePage
+          ? isScrolled
+            ? "backdrop-blur-sm border-b border-border shadow-sm"
+            : "bg-transparent border-b border-transparent"
+          : "bg-background/95 backdrop-blur-sm border-b border-border shadow-sm"
       }`}
+      style={navStyle}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className="font-bold text-lg text-primary hover:text-accent transition-colors">
+          <Link href="/" className={`font-bold text-lg transition-colors ${
+            isHomePage && !isScrolled ? "text-white hover:text-gray-200" : "text-primary hover:text-accent"
+          }`}>
             Rohini Tambe
           </Link>
 
@@ -46,10 +59,14 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="px-3 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors relative group"
+                className={`px-3 py-2 text-sm font-medium transition-colors relative group ${
+                  isHomePage && !isScrolled ? "text-white hover:text-gray-200" : "text-foreground hover:text-primary"
+                }`}
               >
                 {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+                <span className={`absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${
+                  isHomePage && !isScrolled ? "bg-white" : "bg-primary"
+                }`} />
               </Link>
             ))}
           </div>
@@ -57,7 +74,9 @@ export function Navbar() {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
+            className={`md:hidden p-2 transition-colors ${
+              isHomePage && !isScrolled ? "text-white hover:text-gray-200" : "text-foreground hover:text-primary"
+            }`}
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -71,7 +90,11 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="block px-3 py-2 text-sm font-medium text-foreground hover:text-primary hover:bg-muted rounded transition-colors"
+                className={`block px-3 py-2 text-sm font-medium rounded transition-colors ${
+                  isHomePage && !isScrolled
+                    ? "text-white hover:text-gray-200 hover:bg-white/10"
+                    : "text-foreground hover:text-primary hover:bg-muted"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 {item.label}

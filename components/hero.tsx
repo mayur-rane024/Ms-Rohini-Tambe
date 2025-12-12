@@ -14,7 +14,7 @@ export function Hero() {
     <section className="relative w-full h-[80vh] min-h-screen flex items-center justify-center overflow-hidden">
       {/* Hero Background Image */}
       <Image
-        src="/hero-bg.jpg"
+        src="/hero-bg2.png"
         alt="Ms. Rohini Tambe in classroom setting"
         fill
         className="absolute inset-0 object-cover"
@@ -23,7 +23,7 @@ export function Hero() {
       />
 
       {/* Gradient Overlay for Text Readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/40 to-background/60" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/30 to-background/50" />
 
       {/* Hero Content */}
       <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
@@ -35,8 +35,7 @@ export function Hero() {
           <p className="text-xl sm:text-2xl text-primary font-semibold mb-6">Assistant Professor · M.E. - Computer</p>
 
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed text-balance">
-            Dedicated educator with 7.5 years of teaching and corporate training experience in Computer Engineering and
-            RPA
+            With 7.5 years of teaching and industry experience, I specialize in Computer Engineering subjects and RPA automation. I am dedicated to helping students build strong technical and problem-solving skills.
           </p>
 
           {/* CTA Buttons */}

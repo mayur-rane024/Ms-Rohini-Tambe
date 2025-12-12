@@ -50,7 +50,7 @@ export default function ExperiencePage() {
           {/* Timeline items */}
           <div className="space-y-0">
             {filteredExperience.map((exp, index) => (
-              <TimelineItem key={index} {...exp} />
+              <TimelineItem key={index} {...exp} type={exp.type as "Academia" | "Corporate"} />
             ))}
           </div>
         </div>

@@ -11,7 +11,7 @@ interface SubjectCardProps {
 
 export function SubjectCard({ title, description, tools, labs }: SubjectCardProps) {
   return (
-    <Card className="p-6 bg-white border border-border hover:shadow-lg hover:border-primary/30 transition-all duration-300 h-full flex flex-col">
+    <Card className="p-6 bg-white border border-border hover:shadow-lg hover:border-primary/30 transition-all duration-300 h-full flex flex-col" style={{ backgroundImage: "url('/bg.jpg')" }}>
       <div className="flex items-start gap-3 mb-4">
         <div className="p-2 bg-primary/10 rounded-lg">
           <BookOpen size={24} className="text-primary" />

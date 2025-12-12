@@ -103,7 +103,7 @@ export default function ContactPage() {
                 <h3 className="font-bold text-foreground mb-2">Office Hours</h3>
                 <ul className="text-sm text-muted-foreground space-y-1">
                   <li>
-                    <span className="font-semibold text-foreground">Monday & Wednesday:</span> 2:00 PM - 4:00 PM
+                    <span className="font-semibold text-foreground">Monday to Saturday:</span> 9:00 am - 5:00 am
                   </li>
                   <li>
                     <span className="font-semibold text-foreground">Other times:</span> By appointment

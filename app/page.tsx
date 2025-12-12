@@ -8,11 +8,15 @@ import content from "@/content.json"
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background">
       <SkipToContent />
-      <Navbar />
-      <main id="main-content">
+      <div className="relative">
         <Hero />
+        <div className="absolute top-0 left-0 right-0 z-50">
+          <Navbar />
+        </div>
+      </div>
+      <main id="main-content">
         <AboutSection bio={content.bio} skills={content.skills} />
         <FeaturedSection />
       </main>

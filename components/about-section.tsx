@@ -20,15 +20,15 @@ export function AboutSection({ bio, skills }: AboutSectionProps) {
 
             {/* Quick Stats */}
             <div className="grid grid-cols-3 gap-4 mb-8">
-              <Card className="p-6 text-center bg-white border border-border hover:shadow-md transition-shadow">
+              <Card className="p-6 text-center bg-white border border-border hover:shadow-md transition-shadow"  style={{ backgroundImage: "url('/bg.jpg')" }}>
                 <div className="text-3xl font-bold text-primary">7.5</div>
                 <p className="text-sm text-muted-foreground mt-2">Years of Experience</p>
               </Card>
-              <Card className="p-6 text-center bg-white border border-border hover:shadow-md transition-shadow">
-                <div className="text-3xl font-bold text-secondary">4+</div>
+              <Card className="p-6 text-center bg-white border border-border hover:shadow-md transition-shadow" style={{ backgroundImage: "url('/bg.jpg')" }}>
+                <div className="text-3xl font-bold text-primary">4+</div>
                 <p className="text-sm text-muted-foreground mt-2">Publications</p>
               </Card>
-              <Card className="p-6 text-center bg-white border border-border hover:shadow-md transition-shadow">
+              <Card className="p-6 text-center bg-white border border-border hover:shadow-md transition-shadow" style={{ backgroundImage: "url('/bg.jpg')" }}>
                 <div className="text-3xl font-bold text-accent">8+</div>
                 <p className="text-sm text-muted-foreground mt-2">Courses Taught</p>
               </Card>

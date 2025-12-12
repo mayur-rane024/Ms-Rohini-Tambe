@@ -12,7 +12,7 @@ interface ResourceCardProps {
 
 export function ResourceCard({ title, description, type, icon }: ResourceCardProps) {
   return (
-    <Card className="p-6 bg-white border border-border hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+    <Card className="p-6 bg-white border border-border hover:shadow-lg transition-all duration-300 flex flex-col justify-between" style={{ backgroundImage: "url('/bg.jpg')" }}>
       <div className="flex items-start gap-4 mb-4">
         <div className="p-3 bg-primary/10 rounded-lg">{icon || <FileText size={24} className="text-primary" />}</div>
         <div className="flex-1">
